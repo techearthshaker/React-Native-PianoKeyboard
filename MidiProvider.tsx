@@ -17,7 +17,18 @@ const ToneJsWebview = `
 <!DOCTYPE HTML>
 <html>
 	<head>	
-		<script src="http://unpkg.com/tone"></script>
+		<!--
+		  Load Tone.js over HTTPS, pinned to the version in package-lock.json,
+		  with Subresource Integrity so a tampered or swapped file is refused.
+		  When bumping "tone", update the version and the integrity hash:
+		  npm pack tone@<version> && tar xzf tone-<version>.tgz &&
+		  echo "sha384-$(openssl dgst -sha384 -binary package/build/Tone.js | base64)"
+		-->
+		<script
+		  src="https://unpkg.com/tone@15.0.4/build/Tone.js"
+		  integrity="sha384-42gWnBr2Y4rlMy2jxjddYshP4nyV5xDDAi+roXFrK7tUpQlSWw7b/RgK4Qj7ozxW"
+		  crossorigin="anonymous"
+		></script>
 		<script>
       const MIDI = new Tone.Sampler({
         urls: {
