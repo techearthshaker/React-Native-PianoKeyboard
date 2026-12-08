@@ -102,7 +102,9 @@ type MidiProviderProps = {
 };
 
 export const MidiProvider: React.FC<MidiProviderProps> = ({ children }) => {
-  const webViewRef = useRef<WebViewType>(null);
+  // react-native-webview 14 types default the props generic to `undefined`,
+  // which collapses the props to `never`; pass `object` explicitly.
+  const webViewRef = useRef<WebViewType<object>>(null);
   const [MIDI, setMIDI] = useState<Tone.Sampler>();
 
   const triggerAttackRelease = (
@@ -194,7 +196,7 @@ export const MidiProvider: React.FC<MidiProviderProps> = ({ children }) => {
       {children}
       <View style={styles.webview}>
         {(Platform.OS === "android" || Platform.OS === "ios") && (
-          <WebView
+          <WebView<object>
             source={{ html: ToneJsWebview }}
             originWhitelist={["*"]}
             javaScriptEnabled={true}

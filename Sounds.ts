@@ -1,6 +1,6 @@
-import { AVPlaybackSource } from 'expo-av';
+// Metro resolves require() of an asset to a numeric module ID.
 
-export const Sounds: { [key: string]: AVPlaybackSource } = {
+export const Sounds: { [key: string]: number } = {
   A0: require('./assets/sounds/A0.mp3'),
   A1: require('./assets/sounds/A1.mp3'),
   A2: require('./assets/sounds/A2.mp3'),
