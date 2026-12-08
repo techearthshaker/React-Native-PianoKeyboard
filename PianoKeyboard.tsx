@@ -1,7 +1,6 @@
 import { Image } from "expo-image";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type JSX } from "react";
 import {
-  ImageSourcePropType,
   Platform,
   Pressable,
   ScrollView,
@@ -111,7 +110,8 @@ const PianoKeyboard: React.FC<IPianoKeyboardProps> = ({
   };
 
   const getKeyImage = (key: TPianoKey, pressed: boolean) => {
-    var image: ImageSourcePropType | undefined = undefined;
+    // Metro resolves require() of an image to a numeric asset ID.
+    let image: number;
 
     if (key.isWhite) {
       image = pressed
@@ -251,7 +251,7 @@ const styles = StyleSheet.create({
     justifyContent: "flex-end",
   },
   keyImage: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
   },
   keyNote: {
     marginBottom: 5,
